@@ -1,0 +1,361 @@
+/* Variáveis CSS */
+:root {
+ /* Corrigido para as cores da imagem (Azul escuro/claro e o verde) */
+ --primary: #0f4c75; /* Azul Escuro */
+ --secondary: #3282b8; /* Azul Claro/Médio */
+ --accent: #4caf50; /* Verde de Destaque (Novo) */
+ --danger: #e53935;
+ --info: #29b6f6;
+ --warning: #ffca28;
+ --neutral-light: #f4f7f9; /* Fundo muito leve */
+ --neutral-dark: #333333; /* Cor de texto mais suave que #212121 */
+ --gray-border: #dddddd;
+
+ /* Tipografia */
+ --font-lg: 2.5rem; /* Aumentado ligeiramente */
+ --font-md: 1.2rem;
+ --font-sm: 1rem;
+ --font-xs: 0.875rem;
+
+ /* Espaçamento */
+ --space-1: 8px;
+ --space-2: 16px;
+ --space-3: 24px;
+ --space-4: 32px;
+ --space-5: 48px;
+ --space-6: 64px;
+}
+
+/* Base */
+* {
+ box-sizing: border-box;
+}
+
+body {
+ font-family: "Poppins", sans-serif;
+ color: var(--neutral-dark);
+ background: var(--neutral-light);
+ margin: 0;
+ padding-top: 65px; 
+ line-height: 1.6;
+}
+
+.container {
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 0 var(--space-3);
+}
+
+section {
+ padding: var(--space-6) 0;
+ text-align: center;
+}
+
+h2 {
+ font-size: var(--font-lg);
+ margin-bottom: var(--space-4);
+font-weight: 700;
+}
+
+.highlight {
+ color: var(--secondary); /* Destaque azul claro */
+}
+
+/* Destaque "Esperança" no Hero para o verde */
+.esperanca-highlight {
+ color: var(--accent);
+}
+
+/* Navbar */
+.navbar {
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ background: var(--primary); /* Azul Escuro */
+ color: #fff;
+ padding: var(--space-2) 0;
+ position: fixed;
+ width: 100%;
+ top: 0;
+ z-index: 100;
+ transition: all 0.3s ease;
+}
+
+.navbar .container {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+}
+
+.navbar .logo a {
+ color: #fff;
+ text-decoration: none;
+ font-size: var(--font-md);
+ font-weight: 800; /* Mais negrito */
+}
+
+.navbar.scrolled {
+ background: rgba(15, 76, 117, 0.98); /* Sutilmente mais escuro ao rolar */
+ box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.menu {
+ display: flex;
+ list-style: none;
+ gap: var(--space-3);
+ margin: 0;
+ padding: 0;
+}
+
+/* Ajusta o link do menu ativo (Projetos na imagem está com fundo) */
+.menu a {
+ color: #fff;
+ text-decoration: none;
+ font-weight: 600;
+ position: relative;
+ padding: 5px 10px; /* Adiciona padding para o background */
+ border-radius: 8px;
+ transition: background 0.3s;
+}
+
+.menu a[href="#projetos"] {
+ background: var(--secondary);
+}
+
+/* Underline de hover na navbar */
+.menu a::after {
+ content: none; /* Removido o underline para a aparência da imagem */
+}
+
+.menu a:hover {
+ background: var(--secondary);
+}
+
+/* Hero Section */
+.hero {
+ /* Fundo gradiente com as cores primárias */
+ background: linear-gradient(135deg, var(--primary), var(--secondary));
+ color: #fff;
+ padding: var(--space-6) 0 var(--space-5) 0;
+ text-align: center;
+ /* Recorte suave na parte inferior para o design da imagem */
+ clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+ margin-bottom: var(--space-4);
+}
+
+.hero-content {
+ padding: var(--space-5) 0;
+}
+
+.hero-content h2 {
+ font-size: 3rem; /* Título maior */
+ font-weight: 800;
+ margin-bottom: var(--space-2);
+ /* Animação (mantida) */
+ opacity: 0; transform: translateY(20px); animation: fadeInUp 1s ease forwards; animation-delay: 0.2s;
+ text-align: center;
+}
+
+.hero-content p {
+ font-size: var(--font-md);
+ margin-bottom: var(--space-4); /* Mais espaço antes do botão */
+ /* Animação (mantida) */
+ opacity: 0; transform: translateY(20px); animation: fadeInUp 1.2s ease forwards; animation-delay: 0.4s;
+}
+
+/* Keyframe para animação de Fade In Up (mantido) */
+@keyframes fadeInUp {
+ from { opacity: 0; transform: translateY(20px); }
+ to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards Grid */
+.grid-cards {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Minmax ligeiramente maior */
+ gap: var(--space-3);
+ margin-top: var(--space-4);
+}
+
+.card {
+ background: #fff;
+ border-radius: 20px; /* Bordas mais arredondadas (como na imagem) */
+ box-shadow: 0 8px 16px rgba(0,0,0,0.05); /* Sombra mais suave */
+ padding: var(--space-3);
+ text-align: center;
+ transition: transform 0.4s, box-shadow 0.4s;
+ cursor: pointer;
+}
+
+.card:hover {
+ transform: translateY(-5px); /* Menos agressivo */
+ box-shadow: 0 15px 30px rgba(76, 175, 80, 0.2); /* Sombra suave com cor do accent */
+}
+
+.card h3 {
+ color: var(--primary); /* Título em azul */
+ font-weight: 700;
+ margin-top: var(--space-2);
+ margin-bottom: var(--space-1);
+}
+.card:hover h3 { color: var(--accent); } /* Hover para o verde */
+
+.card p {
+ transition: transform 0.3s;
+ font-size: var(--font-sm);
+ color: var(--neutral-dark);
+}
+.card:hover p { transform: translateY(0); } /* Removido o translateY no hover */
+
+.card img {
+ width: 100%;
+ height: 180px;
+ object-fit: cover;
+ border-radius: 16px; /* Bordas arredondadas */
+}
+
+/* Formulário */
+.contato {
+ background: #fff;
+ padding: var(--space-6) 0;
+ border-radius: 20px;
+ box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+ margin-bottom: var(--space-6);
+}
+
+form {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ grid-template-areas:
+ "nome email"
+ "mensagem mensagem" ". botao"; /* Coluna 2 do botão */
+ gap: var(--space-3);
+ max-width: 800px; /* Formulário mais largo */
+ margin: var(--space-4) auto;
+ padding: 0;
+ background: none;
+ box-shadow: none;
+}
+
+input#nome { grid-area: nome; }
+input#email { grid-area: email; }
+textarea#mensagem { grid-area: mensagem; }
+form button { grid-area: botao; }
+
+input, textarea {
+ padding: var(--space-3); /* Padding maior */
+ border: 1px solid var(--gray-border);
+ border-radius: 12px; /* Bordas mais arredondadas */
+ font-size: var(--font-sm);
+}
+
+input:focus, textarea:focus {
+ border-color: var(--accent);
+ box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+}
+
+/* Botões */
+button, .btn-primary, .btn-secondary {
+ border: none;
+ border-radius: 12px;
+ padding: 14px 30px; /* Padding maior */
+ font-weight: 600;
+ text-decoration: none;
+}
+
+.btn-primary {
+ background: var(--secondary); /* Azul Claro para o CTA principal */
+ color: #fff;
+ box-shadow: 0 4px 10px rgba(50, 130, 184, 0.4);
+}
+.btn-primary:hover {
+ background: var(--primary); /* Hover para o azul escuro */
+ transform: translateY(-2px);
+ box-shadow: 0 6px 12px rgba(15, 76, 117, 0.4);
+}
+
+.btn-secondary {
+ background: var(--accent); /* Verde para o CTA secundário */
+ color: #fff;
+ box-shadow: 0 4px 10px rgba(76, 175, 80, 0.4);
+}
+.btn-secondary:hover {
+ background: #66bb6a;
+ transform: translateY(-2px);
+ box-shadow: 0 6px 12px rgba(102, 187, 106, 0.4);
+}
+
+/* Footer (mantido) */
+footer {
+ background: var(--neutral-dark);
+ color: var(--neutral-light);
+ padding: var(--space-3) 0;
+ text-align: center;
+ font-size: var(--font-xs);
+}
+
+/* Modal (ajustado o estilo para parecer com a imagem) */
+.modal {
+ display: none;
+ position: fixed;
+ z-index: 1000;
+ left: 0; top: 0; width: 100%; height: 100%;
+ background-color: rgba(0,0,0,0.2); /* Fundo mais transparente */
+ justify-content: center;
+ align-items: center;
+}
+
+.modal-content {
+ background: #fff;
+ padding: var(--space-4);
+ border-radius: 16px;
+ max-width: 350px; /* Modal menor, como na imagem */
+ width: 90%;
+ text-align: center;
+ position: relative;
+ box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+ animation: modalOpen 0.3s ease-out;
+}
+
+.modal-content .btn-secondary {
+ /* Botão secundário para "Ver Detalhes" */
+ background: var(--accent);
+}
+
+.modal .close {
+ font-size: 2rem; /* Símbolo "X" menor */
+ top: 10px; right: 15px;
+ color: var(--neutral-dark);
+}
+
+/* Responsividade (ajustada para o novo formulário) */
+@media (max-width: 768px) {
+ .navbar .container {
+ flex-direction: column;
+ align-items: center;
+ gap: var(--space-2);
+ }
+ .menu {
+ gap: var(--space-2);
+ justify-content: center;
+ width: 100%;
+ }
+ body {
+ padding-top: 100px;
+}
+ 
+ /* Formulário em uma única coluna */
+ form {
+ grid-template-columns: 1fr;
+ grid-template-areas:
+ "nome"
+ "email"
+ "mensagem"
+ "botao";
+ max-width: 100%;
+ }
+
+ .hero-content h2 {
+ font-size: 2rem;
+ }
+}
